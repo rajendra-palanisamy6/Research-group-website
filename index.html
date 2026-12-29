@@ -38,13 +38,10 @@
 </head>
 <body class="bg-paper text-ink font-sans antialiased flex flex-col min-h-screen">
   <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2.5">
-        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="1.75">
-          <rect x="2" y="2" width="20" height="20" stroke="#1A1A1A" stroke-width="1.25" />
-          <path d="M3 12h3l2-5 3 10 2.5-7 2 4 2-2H21" stroke="#8A1538" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span class="font-serif text-xl font-semibold text-ink">SHM-Lab</span>
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="images/Logo.jpeg" alt="  Logo" class="h-11 sm:h-12 w-auto object-contain shrink-0" />
+        <span class="font-serif text-xl sm:text-2xl font-semibold text-ink"> </span>
       </a>
       <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
         <a href="#home" data-route="home" class="nav-link active">Home</a>
@@ -68,18 +65,30 @@
             <p class="mt-5 text-base sm:text-lg leading-relaxed text-muted max-w-2xl">Integrating physics-based modeling, advanced sensing, signal processing, and machine learning for safe, reliable, and resilient engineering systems.</p>
             <div class="mt-7 flex flex-wrap items-center gap-5">
               <a href="#research" class="inline-block border border-ink bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-crimson hover:border-crimson transition-colors cursor-pointer">Explore Research &rarr;</a>
-              <a href="#contact" class="text-sm font-medium text-ink underline decoration-rule underline-offset-4 hover:text-crimson cursor-pointer">Join the Lab</a>
+              <a href="#contact" class="text-sm font-medium text-ink underline decoration-rule underline-offset-4 hover:text-crimson cursor-pointer">Collaborate / Join the Lab</a>
             </div>
-            <div class="mt-10 pt-6 border-t border-rule grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
-              <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Institution</span><span class="font-medium text-ink">Florida Institute of Technology</span></div>
-              <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Location</span><span class="font-medium text-ink">Office OEC 250, Melbourne, FL 32901</span></div>
-              <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Domains</span><span class="font-medium text-ink">Aerospace &middot; Energy &middot; Nuclear &middot; Civil</span></div>
-            </div>
-          </div>
 
-          <div class="py-10 border-b border-rule">
-            <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-3">About</h2>
-            <p class="text-sm sm:text-base leading-relaxed text-ink max-w-3xl">Focuses on next-generation sensing, diagnostics, and prognostics technologies for safe, reliable, and resilient engineering systems. Integrates physics-based modeling, advanced sensing, signal processing, and machine learning for real-time condition assessment and damage diagnosis across aerospace, energy, nuclear, and civil infrastructure systems.</p>
+            <!-- About section placed directly below hero buttons -->
+            <div class="mt-10 pt-6 border-t border-rule">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-2.5">About</h2>
+              <p class="text-sm sm:text-base leading-relaxed text-ink max-w-3xl">Focuses on next-generation sensing, diagnostics, and prognostics technologies for safe, reliable, and resilient engineering systems. Integrates physics-based modeling, advanced sensing, signal processing, and machine learning for real-time condition assessment and damage diagnosis across aerospace, energy, nuclear, and civil infrastructure systems.</p>
+            </div>
+
+            <!-- Metadata strip with enlarged PI portrait -->
+            <div class="mt-8 pt-6 border-t border-rule grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-5 flex items-center gap-4">
+                <img src="images/Raj.jpeg" alt="Dr. R.P. Palanisamy" class="w-24 h-24 sm:w-28 sm:h-28 rounded-md object-cover border border-ink shrink-0" />
+                <div class="min-w-0">
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-crimson mb-1">Principal Investigator</span>
+                  <span class="font-serif text-2xl font-medium text-ink block leading-tight">Dr. R.P. Palanisamy</span>
+                </div>
+              </div>
+              <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Institution</span><span class="font-medium text-ink">Florida Institute of Technology</span></div>
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Location</span><span class="font-medium text-ink">Office OEC 250, Melbourne, FL 32901</span></div>
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Domains</span><span class="font-medium text-ink">Aerospace &middot; Energy &middot; Nuclear &middot; Civil</span></div>
+              </div>
+            </div>
           </div>
 
           <div class="py-10 border-b border-rule">
@@ -87,25 +96,34 @@
               <h2 class="font-serif text-2xl text-ink">Research Pillars</h2>
               <a href="#research" class="font-mono text-xs uppercase tracking-wider text-crimson underline underline-offset-4 cursor-pointer">View All &rarr;</a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-t border-b border-rule">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               
-                <div class="py-6 md:pr-6">
-                  <span class="font-mono text-xs text-crimson block mb-2">01</span>
-                  <h3 class="font-serif text-xl text-ink mb-2">Lamb Wave Interaction &amp; Composite Flaws</h3>
-                  <p class="text-sm text-muted leading-relaxed">Investigating the mechanistic scattering, attenuation, and mode conversion of guided ultrasonic Lamb waves interacting with multi-scale manufacturing defects in advanced composite laminates.</p>
-                </div>
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-xs text-crimson block mb-2">01</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">Sparse Sensor Networks</h3>
+                    <p class="text-sm text-muted leading-relaxed">Extracting comprehensive structural damage information across complex geometries with minimal sensor footprints.</p>
+                  </div>
+                </article>
               
-                <div class="py-6 md:px-6">
-                  <span class="font-mono text-xs text-crimson block mb-2">02</span>
-                  <h3 class="font-serif text-xl text-ink mb-2">Sparse Sensor Networks &amp; Transfer Learning</h3>
-                  <p class="text-sm text-muted leading-relaxed">How can sparse sensor networks provide comprehensive damage information? We develop physics-informed transfer learning frameworks that generalize acoustic damage recognition across complex geometries.</p>
-                </div>
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-xs text-crimson block mb-2">02</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">AI-Driven Diagnostics</h3>
+                    <p class="text-sm text-muted leading-relaxed">Enhancing guided-wave and vibration-based diagnostics for composite structures and critical components.</p>
+                  </div>
+                </article>
               
-                <div class="py-6 md:pl-6">
-                  <span class="font-mono text-xs text-crimson block mb-2">03</span>
-                  <h3 class="font-serif text-xl text-ink mb-2">AI-Driven Diagnostics for Complex Structures</h3>
-                  <p class="text-sm text-muted leading-relaxed">How can AI enhance guided-wave and vibration-based diagnostics for complex structures? Combining time-frequency signal processing and deep learning to isolate damage signatures amid operational noise.</p>
-                </div>
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-xs text-crimson block mb-2">03</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">Field-Ready Integration</h3>
+                    <p class="text-sm text-muted leading-relaxed">Deploying scalable nondestructive evaluation and SHM technologies into real-world systems with minimal added cost.</p>
+                  </div>
+                </article>
               
             </div>
           </div>
@@ -134,6 +152,28 @@
               
             </div>
           </div>
+
+          
+          <div class="pt-10 mt-10 border-t border-rule">
+            <div class="mb-6">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-crimson mb-1">Partners &amp; Sponsors</p>
+              <h2 class="font-serif text-2xl text-ink">Research Collaborators</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
+              <a href="https://www.lanl.gov/" target="_blank" rel="noopener noreferrer" class="group border border-rule bg-white p-5 flex flex-col items-center justify-center hover:border-crimson/40 transition-colors">
+                  <div class="w-full h-20 flex items-center justify-center mb-3">
+                    <div class="w-14 h-14 rounded-md border border-rule bg-paper flex items-center justify-center font-serif text-xl text-ink">LA</div>
+                  </div>
+                  <span class="text-xs sm:text-sm font-medium text-ink group-hover:text-crimson transition-colors text-center leading-snug">Los Alamos National Laboratory</span>
+                </a><a href="https://www.fit.edu/" target="_blank" rel="noopener noreferrer" class="group border border-rule bg-white p-5 flex flex-col items-center justify-center hover:border-crimson/40 transition-colors">
+                  <div class="w-full h-20 flex items-center justify-center mb-3">
+                    <div class="w-14 h-14 rounded-md border border-rule bg-paper flex items-center justify-center font-serif text-xl text-ink">FI</div>
+                  </div>
+                  <span class="text-xs sm:text-sm font-medium text-ink group-hover:text-crimson transition-colors text-center leading-snug">Florida Institute of Technology</span>
+                </a>
+            </div>
+          </div>
+          
         
         </section>
       
@@ -141,49 +181,87 @@
         <section id="page-research" class="page-view  py-12 sm:py-16">
           
           <div class="pb-8 border-b border-rule">
-            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">02 &middot; Research</p>
-            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Research Vision &amp; Areas</h1>
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Research Vision &amp; Projects</h1>
             <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">Our research bridges fundamental wave mechanics with modern statistical learning to address real-world inspection, monitoring, and safety challenges in high-consequence engineering systems.</p>
           </div>
           <div class="pt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             
-              <article class="border border-rule bg-white p-6 flex flex-col justify-between">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Thrust 01</span>
-                  <h2 class="font-serif text-2xl text-ink mb-2.5">Lamb Wave Interaction &amp; Composite Flaws</h2>
-                  <p class="text-sm text-muted leading-relaxed">Investigating the mechanistic scattering, attenuation, and mode conversion of guided ultrasonic Lamb waves interacting with multi-scale manufacturing defects in advanced composite laminates.</p>
+              <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Project 01</span>
+                    <h2 class="font-serif text-2xl text-ink mb-2">Lamb Wave Interaction &amp; Composite Flaws</h2>
+                    <p class="text-sm text-muted leading-relaxed">Investigating the mechanistic scattering, attenuation, and mode conversion of guided ultrasonic Lamb waves interacting with multi-scale manufacturing defects in advanced composite laminates.</p>
+                  </div>
+                  <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Ultrasonics, FEM, Composites</p>
                 </div>
-                <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Ultrasonics, FEM, Composites</p>
               </article>
             
-              <article class="border border-rule bg-white p-6 flex flex-col justify-between">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Thrust 02</span>
-                  <h2 class="font-serif text-2xl text-ink mb-2.5">Sparse Sensor Networks &amp; Transfer Learning</h2>
-                  <p class="text-sm text-muted leading-relaxed">How can sparse sensor networks provide comprehensive damage information? We develop physics-informed transfer learning frameworks that generalize acoustic damage recognition across complex geometries.</p>
+              <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Project 02</span>
+                    <h2 class="font-serif text-2xl text-ink mb-2">Sparse Sensor Networks &amp; Transfer Learning</h2>
+                    <p class="text-sm text-muted leading-relaxed">How can sparse sensor networks provide comprehensive damage information? We develop physics-informed transfer learning frameworks that generalize acoustic damage recognition across complex geometries.</p>
+                  </div>
+                  <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Acoustic Arrays, Domain Adaptation</p>
                 </div>
-                <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Acoustic Arrays, Domain Adaptation</p>
               </article>
             
-              <article class="border border-rule bg-white p-6 flex flex-col justify-between">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Thrust 03</span>
-                  <h2 class="font-serif text-2xl text-ink mb-2.5">AI-Driven Diagnostics for Complex Structures</h2>
-                  <p class="text-sm text-muted leading-relaxed">How can AI enhance guided-wave and vibration-based diagnostics for complex structures? Combining time-frequency signal processing and deep learning to isolate damage signatures amid operational noise.</p>
+              <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Project 03</span>
+                    <h2 class="font-serif text-2xl text-ink mb-2">AI-Driven Diagnostics for Complex Structures</h2>
+                    <p class="text-sm text-muted leading-relaxed">How can AI enhance guided-wave and vibration-based diagnostics for complex structures? Combining time-frequency signal processing and deep learning to isolate damage signatures amid operational noise.</p>
+                  </div>
+                  <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">PyTorch, Signal Processing, ML</p>
                 </div>
-                <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">PyTorch, Signal Processing, ML</p>
               </article>
             
-              <article class="border border-rule bg-white p-6 flex flex-col justify-between">
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Thrust 04</span>
-                  <h2 class="font-serif text-2xl text-ink mb-2.5">Field-Ready NDE &amp; SHM Integration</h2>
-                  <p class="text-sm text-muted leading-relaxed">How can SHM technologies be integrated into real-world systems with minimal added cost? Translating laboratory sensing into scalable platforms for aerospace, energy, nuclear, and civil infrastructure.</p>
+              <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Project 04</span>
+                    <h2 class="font-serif text-2xl text-ink mb-2">Field-Ready NDE &amp; SHM Integration</h2>
+                    <p class="text-sm text-muted leading-relaxed">How can SHM technologies be integrated into real-world systems with minimal added cost? Translating laboratory sensing into scalable platforms for aerospace, energy, nuclear, and civil infrastructure.</p>
+                  </div>
+                  <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Edge Sensing, Instrumentation, Field Testing</p>
                 </div>
-                <p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">Edge Sensing, Instrumentation, Field Testing</p>
               </article>
             
           </div>
+
+          
+          <div class="pt-12 mt-12 border-t border-rule">
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-6">Legacy &amp; Completed Research</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1">2025 – 2026 &middot; Florida Tech Provost Seed Grant</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">Acoustic Measurement Platform for Aerospace Components</h3>
+                    <p class="text-sm text-muted leading-relaxed">Established foundational experimental acoustic measurement capabilities and baseline data acquisition protocols for structural health monitoring of critical aerospace structures.</p>
+                  </div>
+                </article>
+              
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1">2024 – 2026 &middot; Graduate Thesis Initiative</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">Transfer Learning for Sparse Acoustic Sensor Networks</h3>
+                    <p class="text-sm text-muted leading-relaxed">Demonstrated cross-geometry acoustic damage recognition using domain adaptation and sparse ultrasonic sensor arrays on complex structural testbeds.</p>
+                  </div>
+                </article>
+              
+            </div>
+          </div>
+          
         
         </section>
       
@@ -191,43 +269,34 @@
         <section id="page-facilities" class="page-view  py-12 sm:py-16">
           
           <div class="pb-8 border-b border-rule">
-            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">03 &middot; Facilities</p>
             <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Facilities &amp; Equipment</h1>
             <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">Experimental testbeds and computational resources supporting guided-wave NDE, acoustic monitoring, and machine learning research.</p>
           </div>
           <div class="pt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             
               <article class="border-b border-rule pb-6">
-                <div class="h-32 border border-rule bg-white flex items-center justify-center mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Acoustic Measurement Platform ]</span>
-                </div>
+                <div class="h-36 border border-rule bg-white flex items-center justify-center mb-4"><span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Acoustic Measurement Platform ]</span></div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Experimental</span>
                 <h2 class="font-serif text-2xl text-ink mt-1 mb-2">Acoustic Measurement Platform</h2>
                 <p class="text-sm text-muted leading-relaxed">Dedicated platform for acoustic monitoring and structural health evaluation of critical aerospace components. Supports multi-channel DAQ and high-frequency waveform capture.</p>
               </article>
             
               <article class="border-b border-rule pb-6">
-                <div class="h-32 border border-rule bg-white flex items-center justify-center mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Ultrasonic &amp; Guided-Wave Sensing Suite ]</span>
-                </div>
+                <div class="h-36 border border-rule bg-white flex items-center justify-center mb-4"><span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Ultrasonic &amp; Guided-Wave Sensing Suite ]</span></div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Experimental</span>
                 <h2 class="font-serif text-2xl text-ink mt-1 mb-2">Ultrasonic &amp; Guided-Wave Sensing Suite</h2>
                 <p class="text-sm text-muted leading-relaxed">Piezoelectric actuators, sensors, and pulser-receiver instrumentation for generating and capturing Lamb wave propagation across composite plates and complex geometries.</p>
               </article>
             
               <article class="border-b border-rule pb-6">
-                <div class="h-32 border border-rule bg-white flex items-center justify-center mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Composite Testing &amp; Flaw Characterization ]</span>
-                </div>
+                <div class="h-36 border border-rule bg-white flex items-center justify-center mb-4"><span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Composite Testing &amp; Flaw Characterization ]</span></div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Materials</span>
                 <h2 class="font-serif text-2xl text-ink mt-1 mb-2">Composite Testing &amp; Flaw Characterization</h2>
                 <p class="text-sm text-muted leading-relaxed">Specimen fixtures and NDE inspection setups for evaluating multi-scale manufacturing flaws, delaminations, and impact damage in composite structures.</p>
               </article>
             
               <article class="border-b border-rule pb-6">
-                <div class="h-32 border border-rule bg-white flex items-center justify-center mb-4">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Computational &amp; ML Workstations ]</span>
-                </div>
+                <div class="h-36 border border-rule bg-white flex items-center justify-center mb-4"><span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ Computational &amp; ML Workstations ]</span></div>
                 <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Computational</span>
                 <h2 class="font-serif text-2xl text-ink mt-1 mb-2">Computational &amp; ML Workstations</h2>
                 <p class="text-sm text-muted leading-relaxed">High-performance computing nodes configured for finite element modeling (FEM), ultrasonic signal processing, and deep learning pipelines in PyTorch.</p>
@@ -241,7 +310,6 @@
         <section id="page-publications" class="page-view  py-12 sm:py-16">
           
           <div class="pb-6 border-b border-rule">
-            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">04 &middot; Publications</p>
             <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Publications</h1>
           </div>
           <div class="flex flex-wrap gap-6 text-sm border-b border-rule pt-5">
@@ -309,59 +377,69 @@
         <section id="page-people" class="page-view  py-12 sm:py-16">
           
           <div class="pb-8 border-b border-rule">
-            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">05 &middot; People</p>
             <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">People</h1>
           </div>
-          <div class="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            
-              <article class="flex gap-4 items-start border-b border-rule pb-6">
-                <div class="w-16 h-16 shrink-0 border border-ink bg-white flex items-center justify-center font-serif text-xl text-ink">
-                  RP
-                </div>
-                <div class="min-w-0">
-                  <h2 class="font-serif text-xl text-ink">Dr. R. Palanisamy</h2>
-                  <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">Principal Investigator</p>
-                  <p class="text-sm text-muted leading-relaxed mt-2">Director of the Structural Health Monitoring Lab. Research focuses on physics-based modeling, NDE, guided ultrasonic waves, sparse sensor networks, and machine learning for critical infrastructure.</p>
-                  <p class="text-xs text-ink mt-2 font-mono">rpalanisamy@fit.edu</p>
-                </div>
-              </article>
-            
-              <article class="flex gap-4 items-start border-b border-rule pb-6">
-                <div class="w-16 h-16 shrink-0 border border-ink bg-white flex items-center justify-center font-serif text-xl text-ink">
-                  MR
-                </div>
-                <div class="min-w-0">
-                  <h2 class="font-serif text-xl text-ink">Mariane Rocha</h2>
-                  <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">MS Student (Alumni, May 2026)</p>
-                  <p class="text-sm text-muted leading-relaxed mt-2">Defended MS thesis on transfer learning for acoustic damage recognition across complex geometries using sparse sensor networks.</p>
-                  <p class="text-xs text-ink mt-2 font-mono">Florida Tech</p>
-                </div>
-              </article>
-            
-              <article class="flex gap-4 items-start border-b border-rule pb-6">
-                <div class="w-16 h-16 shrink-0 border border-ink bg-white flex items-center justify-center font-serif text-xl text-ink">
-                  GR
-                </div>
-                <div class="min-w-0">
-                  <h2 class="font-serif text-xl text-ink">Graduate Researcher (Add Name)</h2>
-                  <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">PhD Student</p>
-                  <p class="text-sm text-muted leading-relaxed mt-2">Focuses on Lamb wave interaction with multi-scale manufacturing flaws in composite structures.</p>
-                  <p class="text-xs text-ink mt-2 font-mono">rpalanisamy@fit.edu</p>
-                </div>
-              </article>
-            
-              <article class="flex gap-4 items-start border-b border-rule pb-6">
-                <div class="w-16 h-16 shrink-0 border border-ink bg-white flex items-center justify-center font-serif text-xl text-ink">
-                  UR
-                </div>
-                <div class="min-w-0">
-                  <h2 class="font-serif text-xl text-ink">Undergraduate Researcher (Add Name)</h2>
-                  <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">Undergraduate Researcher</p>
-                  <p class="text-sm text-muted leading-relaxed mt-2">Supports experimental ultrasonic sensing, fixture setup, and signal acquisition.</p>
-                  <p class="text-xs text-ink mt-2 font-mono">Florida Tech</p>
-                </div>
-              </article>
-            
+          <div>
+            <div class="py-8 border-b border-rule last:border-b-0">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-6">Principal Investigator (PI)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                
+                  <article class="flex gap-4 items-start">
+                    <img src="images/Raj.jpeg" alt="Dr. R.P. Palanisamy" class="w-20 h-20 shrink-0 rounded-md object-cover border border-ink" />
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-xl text-ink">Dr. R.P. Palanisamy</h3>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">Principal Investigator</p>
+                      <p class="text-sm text-muted leading-relaxed mt-2">Director of the Structural Health Monitoring Lab. Research focuses on physics-based modeling, NDE, guided ultrasonic waves, sparse sensor networks, and machine learning for critical infrastructure.</p>
+                      <p class="text-xs text-ink mt-2 font-mono">rpalanisamy@fit.edu</p>
+                    </div>
+                  </article>
+                
+              </div>
+            </div>
+          
+            <div class="py-8 border-b border-rule last:border-b-0">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-6">Graduate Students</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                
+                  <article class="flex gap-4 items-start">
+                    <img src="images/Sankha.jpeg" alt="Sankha Dasanayaka" class="w-20 h-20 shrink-0 rounded-md object-cover border border-ink" />
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-xl text-ink">Sankha Dasanayaka</h3>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">PhD Student</p>
+                      <p class="text-sm text-muted leading-relaxed mt-2">Focuses on Lamb wave interaction with multi-scale manufacturing flaws in composite structures.</p>
+                      <p class="text-xs text-ink mt-2 font-mono">ddasanayaka2026@my.fit.edu</p>
+                    </div>
+                  </article>
+                
+                  <article class="flex gap-4 items-start">
+                    <div class="w-20 h-20 shrink-0 rounded-md border border-ink bg-white flex items-center justify-center font-serif text-2xl text-ink">T</div>
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-xl text-ink">Titus </h3>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">PhD student</p>
+                      <p class="text-sm text-muted leading-relaxed mt-2">Develops automated ultrasonic sensing, fixture setup, and studies ultrasonic interaction with fatigue crack.</p>
+                      
+                    </div>
+                  </article>
+                
+              </div>
+            </div>
+          
+            <div class="py-8 border-b border-rule last:border-b-0">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-6">Alumni</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                
+                  <article class="flex gap-4 items-start">
+                    <div class="w-20 h-20 shrink-0 rounded-md border border-ink bg-white flex items-center justify-center font-serif text-2xl text-ink">MR</div>
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-xl text-ink">Mariane Rocha</h3>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">MS Alumni (May 2026)</p>
+                      <p class="text-sm text-muted leading-relaxed mt-2">Defended MS thesis on transfer learning for acoustic damage recognition across complex geometries using sparse sensor networks.</p>
+                      <p class="text-xs text-ink mt-2 font-mono">Florida Tech</p>
+                    </div>
+                  </article>
+                
+              </div>
+            </div>
           </div>
         
         </section>
@@ -370,7 +448,6 @@
         <section id="page-news" class="page-view  py-12 sm:py-16">
           
           <div class="pb-6 border-b border-rule">
-            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">06 &middot; News</p>
             <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">News &amp; Milestones</h1>
           </div>
           <div class="flex flex-wrap gap-6 text-sm border-b border-rule pt-5">
@@ -386,74 +463,95 @@
           </div>
           <div class="divide-y divide-rule" id="news-list">
             
-              <article data-news-cat="Grants" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Grants" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">Sep - 2026</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-crimson border-crimson/30">Grants</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Seed Grant: &quot;Mechanistic Understanding of Lamb Wave Interaction with Multi-Scale Manufacturing Flaws in Composite Structures&quot; <span class="text-muted">&mdash; AY 2026-27 Provost Seed Grant, Florida Institute of Technology.</span>
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Seed Grant: &quot;Mechanistic Understanding of Lamb Wave Interaction with Multi-Scale Manufacturing Flaws in Composite Structures&quot; <span class="text-muted">&mdash; AY 2026-27 Provost Seed Grant, Florida Institute of Technology.</span>
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Conferences" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Conferences" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">Sep - 2026</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-muted border-rule">Conferences</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Participated and presented our research at QNDE international conference.
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Participated and presented our research at QNDE international conference.
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Grants" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Grants" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">May - 2026</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-crimson border-crimson/30">Grants</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Grant: &quot;Artificial Intelligence (AI) Model Development and Test&quot; <span class="text-muted">&mdash; Research Contract, Los Alamos National Laboratory.</span>
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Grant: &quot;Artificial Intelligence (AI) Model Development and Test&quot; <span class="text-muted">&mdash; Research Contract, Los Alamos National Laboratory.</span>
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Defenses" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Defenses" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">May - 2026</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-muted border-rule">Defenses</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Masters Defense: Mariane Rocha successfully defended her thesis <span class="text-muted">&mdash; Titled &quot;Transfer Learning for Acoustic Damage Recognition Across Complex Geometries Using Sparse Sensor Networks&quot;.</span>
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Masters Defense: Mariane Rocha successfully defended her thesis <span class="text-muted">&mdash; Titled &quot;Transfer Learning for Acoustic Damage Recognition Across Complex Geometries Using Sparse Sensor Networks&quot;.</span>
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Conferences" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Conferences" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">Jan - 2026</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-muted border-rule">Conferences</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Participated in 2026 AIAA SciTech Conference
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Participated in 2026 AIAA SciTech Conference
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Conferences" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Conferences" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">Oct - 2025</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-muted border-rule">Conferences</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Team members participated in 2025 SpaceU symposium and presented their work as a poster.
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Team members participated in 2025 SpaceU symposium and presented their work as a poster.
+                  </p>
+                  
+                </div>
               </article>
             
-              <article data-news-cat="Grants" class="news-row py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
-                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap">
+              <article data-news-cat="Grants" class="news-row py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start">
+                <div class="sm:col-span-3 flex items-center gap-2.5 flex-wrap pt-0.5">
                   <span class="font-mono text-xs text-muted whitespace-nowrap">Oct - 2025</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border text-crimson border-crimson/30">Grants</span>
                 </div>
-                <p class="sm:col-span-9 text-sm leading-relaxed text-ink">
-                  Seed Grant: &quot;Establishing an Acoustic Measurement Platform for Structural Health Monitoring of Critical Aerospace Components&quot; <span class="text-muted">&mdash; AY 2025-26 Provost Seed Grant, Florida Institute of Technology.</span>
-                </p>
+                <div class="sm:col-span-9 space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    Seed Grant: &quot;Establishing an Acoustic Measurement Platform for Structural Health Monitoring of Critical Aerospace Components&quot; <span class="text-muted">&mdash; AY 2025-26 Provost Seed Grant, Florida Institute of Technology.</span>
+                  </p>
+                  
+                </div>
               </article>
             
           </div>
@@ -464,8 +562,7 @@
         <section id="page-contact" class="page-view  py-12 sm:py-16">
           
         <div class="pb-8 border-b border-rule">
-          <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-2">07 &middot; Contact</p>
-          <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Contact &amp; Join Us</h1>
+          <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Collaborate / Join the Lab</h1>
         </div>
         <div class="pt-8 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div class="md:col-span-5 space-y-5">
@@ -485,7 +582,7 @@
             </div>
           </div>
           <div class="md:col-span-7 md:border-l md:border-rule md:pl-10">
-            <h2 class="font-serif text-2xl text-ink mb-3">Prospective Students</h2>
+            <h2 class="font-serif text-2xl text-ink mb-3">Prospective Students &amp; Collaborators</h2>
             <p class="text-sm sm:text-base text-muted leading-relaxed">We are actively looking for motivated PhD, MS, and undergraduate students passionate about structural health monitoring, ultrasonic NDE, signal processing, finite element modeling, and machine learning. Please send your CV and a brief note on your research interests.</p>
             <a href="mailto:rpalanisamy@fit.edu" class="mt-5 inline-block border border-ink bg-ink text-paper px-5 py-2.5 text-xs font-medium uppercase tracking-wider hover:bg-crimson hover:border-crimson transition-colors">Email rpalanisamy@fit.edu &rarr;</a>
           </div>

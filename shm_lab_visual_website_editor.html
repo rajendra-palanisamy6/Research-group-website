@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHM-Lab Visual Website Editor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI/Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1A1A1A',
+            muted: '#555555',
+            rule: '#E5E5E0',
+            crimson: '#8A1538',
+            crimsonDark: '#6B102B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars for split panes */
+    .pane-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .pane-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .pane-scroll::-webkit-scrollbar-thumb {
+      background: #D4D4CE;
+      border-radius: 9999px;
+    }
+    .pane-scroll::-webkit-scrollbar-thumb:hover {
+      background: #B4B4AC;
+    }
+
+    /* Editorial navigation styles inside live preview */
+    .preview-nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      color: #555555;
+      transition: color 0.15s ease;
+      cursor: pointer;
+    }
+    .preview-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+    .preview-nav-link:hover {
+      color: #1A1A1A;
+    }
+    .preview-nav-link.active {
+      color: #1A1A1A;
+      font-weight: 500;
+    }
+    .preview-nav-link.active::after {
+      background-color: #8A1538;
+    }
+
+    /* Underlined index filter tabs inside live preview */
+    .preview-filter-tab {
+      position: relative;
+      padding-bottom: 0.4rem;
+      color: #555555;
+      transition: color 0.15s ease;
+      cursor: pointer;
+    }
+    .preview-filter-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: transparent;
+    }
+    .preview-filter-tab:hover {
+      color: #1A1A1A;
+    }
+    .preview-filter-tab.active {
+      color: #1A1A1A;
+      font-weight: 500;
+    }
+    .preview-filter-tab.active::after {
+      background-color: #8A1538;
+    }
+
+    /* Editor form input styling */
+    .editor-input {
+      width: 100%;
+      border: 1px solid #D6D6D0;
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.875rem;
+      background-color: #FFFFFF;
+      color: #1A1A1A;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .editor-input:focus {
+      outline: none;
+      border-color: #8A1538;
+      box-shadow: 0 0 0 2px rgba(138, 21, 56, 0.12);
+    }
+    .editor-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #555555;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col bg-[#F1F0EC] text-ink font-sans antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- TOP TOOLBAR                                                           -->
+  <!-- ===================================================================== -->
+  <header class="h-14 shrink-0 bg-ink text-white px-4 sm:px-6 flex items-center justify-between border-b border-white/10 z-30">
+    <div class="flex items-center gap-3 min-w-0">
+      <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.25" />
+        <path d="M3 12h3l2-5 3 10 2.5-7 2 4 2-2H21" stroke="#E04F76" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-semibold leading-tight truncate">SHM-Lab Visual Website Editor</h1>
+        <p class="hidden sm:block text-[11px] text-white/65 truncate">
+          No-code editor &bull; Live preview &bull; GitHub Pages export
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <span id="save-status" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono text-white/70 mr-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        Saved
+      </span>
+
+      <button id="btn-reset" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md border border-white/25 text-white/90 hover:bg-white/10 transition-colors cursor-pointer">
+        Reset
+      </button>
+
+      <button id="btn-toggle-width" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md border border-white/25 text-white/90 hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1.5">
+        <span id="width-icon">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
+          </svg>
+        </span>
+        <span id="width-label">Desktop</span>
+      </button>
+
+      <button id="btn-export" type="button" class="px-3 sm:px-4 py-1.5 text-xs font-semibold rounded-md bg-crimson hover:bg-crimsonDark text-white shadow-sm transition-colors cursor-pointer flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span>Download index.html</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SPLIT-SCREEN WORKSPACE                                                -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+
+    <!-- LEFT PANEL: NO-CODE FORM EDITOR -->
+    <aside class="w-full lg:w-[42%] lg:min-w-[380px] lg:max-w-[560px] flex flex-col bg-[#F6F5F1] border-b lg:border-b-0 lg:border-r border-[#DCDCD5] h-[46%] lg:h-full min-h-0">
+      <nav id="editor-tabs" class="shrink-0 bg-white border-b border-[#DCDCD5] px-2 pt-2 flex items-center gap-1 overflow-x-auto pane-scroll" aria-label="Editor Sections"></nav>
+      <div id="editor-form-container" class="flex-1 overflow-y-auto pane-scroll p-4 sm:p-5 space-y-4"></div>
+    </aside>
+
+    <!-- RIGHT PANEL: LIVE PREVIEW -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-0 bg-[#E8E6E0] p-2 sm:p-4 overflow-hidden">
+      <div class="flex-1 flex justify-center min-h-0 overflow-hidden">
+        <div id="preview-shell" class="w-full h-full bg-paper border border-[#D4D2CA] shadow-sm rounded-lg overflow-hidden flex flex-col transition-all duration-300">
+          <div class="h-8 shrink-0 bg-[#F2F1EC] border-b border-rule px-3 flex items-center justify-between text-[11px] font-mono text-muted">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D8D7D0]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D8D7D0]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D8D7D0]"></span>
+            </div>
+            <span id="preview-url" class="truncate px-2">shmlab.github.io/#home</span>
+            <span class="text-[10px] uppercase tracking-wider text-crimson font-medium">Live Preview</span>
+          </div>
+          <div id="preview-viewport" class="flex-1 overflow-y-auto pane-scroll bg-paper"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast & Confirmation Modal (No alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-md shadow-lg border border-white/10"></div>
+
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-lg border border-rule shadow-xl max-w-sm w-full p-5">
+      <h3 class="font-serif text-xl text-ink mb-2">Reset to Default?</h3>
+      <p class="text-sm text-muted leading-relaxed mb-5">
+        This will discard your saved edits and restore the original SHM-Lab Florida Tech content.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button id="modal-cancel" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md border border-rule text-ink hover:bg-[#F5F4F0] cursor-pointer">Cancel</button>
+        <button id="modal-confirm" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-crimson text-white hover:bg-crimsonDark cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'shm_lab_editor_data_v2';
+    const SECTIONS = [
+      { id: 'home', label: 'Home' },
+      { id: 'research', label: 'Research' },
+      { id: 'facilities', label: 'Facilities' },
+      { id: 'publications', label: 'Publications' },
+      { id: 'people', label: 'People' },
+      { id: 'news', label: 'News' },
+      { id: 'contact', label: 'Contact' }
+    ];
+
+    const PEOPLE_GROUPS = [
+      { key: 'pi', label: 'Principal Investigator (PI)' },
+      { key: 'graduate', label: 'Graduate Students' },
+      { key: 'undergraduate', label: 'Undergraduate Students' },
+      { key: 'alumni', label: 'Alumni' }
+    ];
+
+    const DEFAULT_DATA = {
+      home: {
+        labName: 'Structural Health Monitoring Lab (SHM-Lab)',
+        shortName: 'SHM-Lab',
+        logo: '',
+        university: 'Florida Institute of Technology',
+        heroHeadline: 'Structural Health Monitoring Lab',
+        heroSubheadline: 'Integrating physics-based modeling, advanced sensing, signal processing, and machine learning for safe, reliable, and resilient engineering systems.',
+        aboutText: 'Focuses on next-generation sensing, diagnostics, and prognostics technologies for safe, reliable, and resilient engineering systems. Integrates physics-based modeling, advanced sensing, signal processing, and machine learning for real-time condition assessment and damage diagnosis across aerospace, energy, nuclear, and civil infrastructure systems.',
+        researchVisionIntro: 'Our research bridges fundamental wave mechanics with modern statistical learning to address real-world inspection, monitoring, and safety challenges in high-consequence engineering systems.',
+        piName: 'Dr. R. Palanisamy',
+        piRole: 'Principal Investigator',
+        piPhoto: '',
+        pillars: [
+          {
+            title: 'Sparse Sensor Networks',
+            description: 'Extracting comprehensive structural damage information across complex geometries with minimal sensor footprints.',
+            image: ''
+          },
+          {
+            title: 'AI-Driven Diagnostics',
+            description: 'Enhancing guided-wave and vibration-based diagnostics for composite structures and critical components.',
+            image: ''
+          },
+          {
+            title: 'Field-Ready Integration',
+            description: 'Deploying scalable nondestructive evaluation and SHM technologies into real-world systems with minimal added cost.',
+            image: ''
+          }
+        ],
+        collaborators: [
+          {
+            name: 'Los Alamos National Laboratory',
+            logo: '',
+            url: 'https://www.lanl.gov/'
+          },
+          {
+            name: 'Florida Institute of Technology',
+            logo: '',
+            url: 'https://www.fit.edu/'
+          }
+        ]
+      },
+      research: [
+        {
+          title: 'Lamb Wave Interaction & Composite Flaws',
+          description: 'Investigating the mechanistic scattering, attenuation, and mode conversion of guided ultrasonic Lamb waves interacting with multi-scale manufacturing defects in advanced composite laminates.',
+          tags: 'Ultrasonics, FEM, Composites',
+          image: ''
+        },
+        {
+          title: 'Sparse Sensor Networks & Transfer Learning',
+          description: 'How can sparse sensor networks provide comprehensive damage information? We develop physics-informed transfer learning frameworks that generalize acoustic damage recognition across complex geometries.',
+          tags: 'Acoustic Arrays, Domain Adaptation',
+          image: ''
+        },
+        {
+          title: 'AI-Driven Diagnostics for Complex Structures',
+          description: 'How can AI enhance guided-wave and vibration-based diagnostics for complex structures? Combining time-frequency signal processing and deep learning to isolate damage signatures amid operational noise.',
+          tags: 'PyTorch, Signal Processing, ML',
+          image: ''
+        },
+        {
+          title: 'Field-Ready NDE & SHM Integration',
+          description: 'How can SHM technologies be integrated into real-world systems with minimal added cost? Translating laboratory sensing into scalable platforms for aerospace, energy, nuclear, and civil infrastructure.',
+          tags: 'Edge Sensing, Instrumentation, Field Testing',
+          image: ''
+        }
+      ],
+      legacyResearch: [
+        {
+          title: 'Acoustic Measurement Platform for Aerospace Components',
+          period: '2025 – 2026',
+          sponsor: 'Florida Tech Provost Seed Grant',
+          description: 'Established foundational experimental acoustic measurement capabilities and baseline data acquisition protocols for structural health monitoring of critical aerospace structures.',
+          image: ''
+        },
+        {
+          title: 'Transfer Learning for Sparse Acoustic Sensor Networks',
+          period: '2024 – 2026',
+          sponsor: 'Graduate Thesis Initiative',
+          description: 'Demonstrated cross-geometry acoustic damage recognition using domain adaptation and sparse ultrasonic sensor arrays on complex structural testbeds.',
+          image: ''
+        }
+      ],
+      facilities: [
+        {
+          name: 'Acoustic Measurement Platform',
+          category: 'Experimental',
+          specs: 'Dedicated platform for acoustic monitoring and structural health evaluation of critical aerospace components. Supports multi-channel DAQ and high-frequency waveform capture.',
+          image: ''
+        },
+        {
+          name: 'Ultrasonic & Guided-Wave Sensing Suite',
+          category: 'Experimental',
+          specs: 'Piezoelectric actuators, sensors, and pulser-receiver instrumentation for generating and capturing Lamb wave propagation across composite plates and complex geometries.',
+          image: ''
+        },
+        {
+          name: 'Composite Testing & Flaw Characterization',
+          category: 'Materials',
+          specs: 'Specimen fixtures and NDE inspection setups for evaluating multi-scale manufacturing flaws, delaminations, and impact damage in composite structures.',
+          image: ''
+        },
+        {
+          name: 'Computational & ML Workstations',
+          category: 'Computational',
+          specs: 'High-performance computing nodes configured for finite element modeling (FEM), ultrasonic signal processing, and deep learning pipelines in PyTorch.',
+          image: ''
+        }
+      ],
+      publications: [
+        {
+          title: 'Transfer Learning for Acoustic Damage Recognition Across Complex Geometries Using Sparse Sensor Networks',
+          authors: 'M. Rocha (Advisor: R. Palanisamy)',
+          venue: 'Master of Science Thesis, Florida Institute of Technology',
+          year: 'May 2026',
+          category: 'Thesis',
+          link: ''
+        },
+        {
+          title: '[Starter Placeholder] Guided-Wave Scattering Analysis in Composite Laminates with Multi-Scale Flaws',
+          authors: 'Author A., Author B., R. Palanisamy',
+          venue: 'Review of Progress in Quantitative Nondestructive Evaluation (QNDE)',
+          year: '2026',
+          category: 'Conference',
+          link: ''
+        },
+        {
+          title: '[Starter Placeholder] Physics-Informed Machine Learning for Structural Health Monitoring',
+          authors: 'Author A., R. Palanisamy',
+          venue: 'AIAA SciTech Forum',
+          year: '2026',
+          category: 'Conference',
+          link: ''
+        },
+        {
+          title: '[Starter Placeholder] Sparse Ultrasonic Array Diagnostics for Aerospace Components',
+          authors: 'Author A., Author B., R. Palanisamy',
+          venue: 'Journal Name, Vol. X, pp. XX–XX',
+          year: '2026',
+          category: 'Journal',
+          link: ''
+        }
+      ],
+      people: [
+        {
+          name: 'Dr. R. Palanisamy',
+          group: 'pi',
+          role: 'Principal Investigator',
+          bio: 'Director of the Structural Health Monitoring Lab. Research focuses on physics-based modeling, NDE, guided ultrasonic waves, sparse sensor networks, and machine learning for critical infrastructure.',
+          contact: 'rpalanisamy@fit.edu',
+          photo: ''
+        },
+        {
+          name: 'Graduate Researcher (Add Name)',
+          group: 'graduate',
+          role: 'PhD Student',
+          bio: 'Focuses on Lamb wave interaction with multi-scale manufacturing flaws in composite structures.',
+          contact: 'rpalanisamy@fit.edu',
+          photo: ''
+        },
+        {
+          name: 'Undergraduate Researcher (Add Name)',
+          group: 'undergraduate',
+          role: 'Undergraduate Researcher',
+          bio: 'Supports experimental ultrasonic sensing, fixture setup, and signal acquisition.',
+          contact: 'Florida Tech',
+          photo: ''
+        },
+        {
+          name: 'Mariane Rocha',
+          group: 'alumni',
+          role: 'MS Alumni (May 2026)',
+          bio: 'Defended MS thesis on transfer learning for acoustic damage recognition across complex geometries using sparse sensor networks.',
+          contact: 'Florida Tech',
+          photo: ''
+        }
+      ],
+      news: [
+        {
+          date: 'Sep - 2026',
+          category: 'Grants',
+          headline: 'Seed Grant: "Mechanistic Understanding of Lamb Wave Interaction with Multi-Scale Manufacturing Flaws in Composite Structures"',
+          details: 'AY 2026-27 Provost Seed Grant, Florida Institute of Technology.',
+          image: ''
+        },
+        {
+          date: 'Sep - 2026',
+          category: 'Conferences',
+          headline: 'Participated and presented our research at QNDE international conference.',
+          details: '',
+          image: ''
+        },
+        {
+          date: 'May - 2026',
+          category: 'Grants',
+          headline: 'Grant: "Artificial Intelligence (AI) Model Development and Test"',
+          details: 'Research Contract, Los Alamos National Laboratory.',
+          image: ''
+        },
+        {
+          date: 'May - 2026',
+          category: 'Defenses',
+          headline: 'Masters Defense: Mariane Rocha successfully defended her thesis',
+          details: 'Titled "Transfer Learning for Acoustic Damage Recognition Across Complex Geometries Using Sparse Sensor Networks".',
+          image: ''
+        },
+        {
+          date: 'Jan - 2026',
+          category: 'Conferences',
+          headline: 'Participated in 2026 AIAA SciTech Conference',
+          details: '',
+          image: ''
+        },
+        {
+          date: 'Oct - 2025',
+          category: 'Conferences',
+          headline: 'Team members participated in 2025 SpaceU symposium and presented their work as a poster.',
+          details: '',
+          image: ''
+        },
+        {
+          date: 'Oct - 2025',
+          category: 'Grants',
+          headline: 'Seed Grant: "Establishing an Acoustic Measurement Platform for Structural Health Monitoring of Critical Aerospace Components"',
+          details: 'AY 2025-26 Provost Seed Grant, Florida Institute of Technology.',
+          image: ''
+        }
+      ],
+      contact: {
+        office: 'Office OEC 250',
+        address: '150 W. University Blvd',
+        cityStateZip: 'Melbourne, FL 32901',
+        email: 'rpalanisamy@fit.edu',
+        joinUsBlurb: 'We are actively looking for motivated PhD, MS, and undergraduate students passionate about structural health monitoring, ultrasonic NDE, signal processing, finite element modeling, and machine learning. Please send your CV and a brief note on your research interests.'
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    let state = loadState();
+    let activeSection = 'home';
+    let previewMobile = false;
+    let previewNewsFilter = 'All';
+    let previewPubFilter = 'All';
+    let saveTimer = null;
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Saving...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Saved';
+          }, 450);
+        }
+      } catch (e) {
+        console.warn('Could not save to localStorage:', e);
+        showToast('Storage full — use smaller images or image URLs.');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function getInitials(name) {
+      return (name || 'SH')
+        .replace(/Dr\.\s*/i, '')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('') || 'SH';
+    }
+
+    // Reusable Image Control (URL + File Upload + Preview + Remove)
+    function renderImageControl(idPrefix, currentVal, labelText = 'Image URL or Upload') {
+      const isData = currentVal && currentVal.startsWith('data:');
+      return `
+        <div class="pt-2 border-t border-rule/70 space-y-2">
+          <label class="editor-label">${escapeHtml(labelText)}</label>
+          <input id="${idPrefix}-url" class="editor-input text-xs" value="${escapeHtml(isData ? '' : (currentVal || ''))}" placeholder="Paste image URL (https://...) or upload below" />
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <label class="px-2.5 py-1 text-[11px] font-medium rounded border border-rule bg-[#F6F5F1] text-ink hover:border-crimson cursor-pointer transition-colors">
+              Upload Image
+              <input id="${idPrefix}-file" type="file" accept="image/*" class="hidden" />
+            </label>
+            ${currentVal ? `<button id="${idPrefix}-clear" type="button" class="text-[11px] text-muted hover:text-crimson cursor-pointer">Remove image</button>` : ''}
+            ${currentVal ? `<span class="text-[10px] text-muted font-mono">${isData ? 'Embedded' : 'URL'}</span>` : ''}
+          </div>
+          ${currentVal ? `<img src="${escapeHtml(currentVal)}" alt="Preview" class="h-16 w-auto rounded border border-rule object-cover" />` : ''}
+        </div>
+      `;
+    }
+
+    function wireImageControl(idPrefix, getter, setter, rerenderForm = true) {
+      const urlEl = document.getElementById(`${idPrefix}-url`);
+      const fileEl = document.getElementById(`${idPrefix}-file`);
+      const clearEl = document.getElementById(`${idPrefix}-clear`);
+
+      if (urlEl) {
+        urlEl.addEventListener('input', e => {
+          setter(e.target.value.trim());
+          persistState();
+          renderPreview();
+        });
+      }
+      if (fileEl) {
+        fileEl.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            setter(ev.target.result);
+            persistState();
+            if (rerenderForm) renderEditorForm();
+            renderPreview();
+            showToast('Image uploaded and embedded.');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (clearEl) {
+        clearEl.addEventListener('click', () => {
+          setter('');
+          persistState();
+          if (rerenderForm) renderEditorForm();
+          renderPreview();
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER EDITOR TABS
+    // -----------------------------------------------------------------------
+    function renderEditorTabs() {
+      const container = document.getElementById('editor-tabs');
+      container.innerHTML = SECTIONS.map(sec => {
+        const isActive = sec.id === activeSection;
+        return `
+          <button type="button" data-section="${sec.id}"
+            class="px-3 py-2 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              isActive
+                ? 'border-crimson text-ink bg-[#F6F5F1] rounded-t-md'
+                : 'border-transparent text-muted hover:text-ink'
+            }">
+            ${sec.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSection = btn.getAttribute('data-section');
+          renderEditorTabs();
+          renderEditorForm();
+          renderPreview();
+        });
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER EDITOR FORM (LEFT PANEL)
+    // -----------------------------------------------------------------------
+    function renderEditorForm() {
+      const c = document.getElementById('editor-form-container');
+
+      if (activeSection === 'home') {
+        const h = state.home;
+        if (!Array.isArray(h.pillars)) h.pillars = [];
+        if (!Array.isArray(h.collaborators)) h.collaborators = [];
+        c.innerHTML = `
+          <div class="bg-white border border-rule rounded-lg p-4 space-y-3.5">
+            <h2 class="font-serif text-lg text-ink border-b border-rule pb-2">Home Page Details</h2>
+            <div>
+              <label class="editor-label" for="h-labName">Full Lab Name</label>
+              <input id="h-labName" class="editor-input" value="${escapeHtml(h.labName)}" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="editor-label" for="h-shortName">Short Name</label>
+                <input id="h-shortName" class="editor-input" value="${escapeHtml(h.shortName)}" />
+              </div>
+              <div>
+                <label class="editor-label" for="h-university">University</label>
+                <input id="h-university" class="editor-input" value="${escapeHtml(h.university)}" />
+              </div>
+            </div>
+            ${renderImageControl('h-logo', h.logo || '', 'Lab Logo (Header)')}
+            <div>
+              <label class="editor-label" for="h-heroHeadline">Hero Headline</label>
+              <input id="h-heroHeadline" class="editor-input" value="${escapeHtml(h.heroHeadline)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="h-heroSubheadline">Hero Subheadline</label>
+              <textarea id="h-heroSubheadline" rows="3" class="editor-input">${escapeHtml(h.heroSubheadline)}</textarea>
+            </div>
+            <div>
+              <label class="editor-label" for="h-aboutText">About Section (Below Buttons)</label>
+              <textarea id="h-aboutText" rows="4" class="editor-input">${escapeHtml(h.aboutText)}</textarea>
+            </div>
+
+            <div class="pt-3 border-t border-rule space-y-2.5">
+              <h3 class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold">Principal Investigator (Home Strip)</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="editor-label" for="h-piName">PI Name</label>
+                  <input id="h-piName" class="editor-input" value="${escapeHtml(h.piName || '')}" />
+                </div>
+                <div>
+                  <label class="editor-label" for="h-piRole">PI Title / Role</label>
+                  <input id="h-piRole" class="editor-input" value="${escapeHtml(h.piRole || '')}" />
+                </div>
+              </div>
+              ${renderImageControl('h-piPhoto', h.piPhoto || '', 'PI Portrait Photo')}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <h2 class="font-serif text-lg text-ink">Home Research Pillars</h2>
+            <button id="add-pillar" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Pillar</button>
+          </div>
+          <div class="space-y-3">
+            ${h.pillars.map((p, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Pillar 0${idx + 1}</span>
+                  <button type="button" data-remove-pillar="${idx}" class="text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Title</label>
+                  <input data-pidx="${idx}" data-field="title" class="pillar-input editor-input" value="${escapeHtml(p.title)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Description</label>
+                  <textarea data-pidx="${idx}" data-field="description" rows="2" class="pillar-input editor-input">${escapeHtml(p.description)}</textarea>
+                </div>
+                ${renderImageControl(`pillar-img-${idx}`, p.image || '', 'Pillar Image')}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-rule">
+            <h2 class="font-serif text-lg text-ink">Research Collaborators</h2>
+            <button id="add-collaborator" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Collaborator</button>
+          </div>
+          <div class="space-y-3">
+            ${h.collaborators.map((col, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Collaborator ${idx + 1}</span>
+                  <button type="button" data-remove-collab="${idx}" class="text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Organization / Collaborator Name</label>
+                  <input data-cidx="${idx}" data-field="name" class="collab-input editor-input" value="${escapeHtml(col.name)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Website Link (Optional)</label>
+                  <input data-cidx="${idx}" data-field="url" class="collab-input editor-input" placeholder="https://..." value="${escapeHtml(col.url || '')}" />
+                </div>
+                ${renderImageControl(`collab-img-${idx}`, col.logo || '', 'Collaborator Logo')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        ['labName', 'shortName', 'university', 'heroHeadline', 'heroSubheadline', 'aboutText', 'piName', 'piRole'].forEach(key => {
+          const el = document.getElementById(`h-${key}`);
+          if (el) {
+            el.addEventListener('input', e => {
+              state.home[key] = e.target.value;
+              persistState(); renderPreview();
+            });
+          }
+        });
+        wireImageControl('h-logo', () => state.home.logo, val => { state.home.logo = val; });
+        wireImageControl('h-piPhoto', () => state.home.piPhoto, val => { state.home.piPhoto = val; });
+
+        document.getElementById('add-pillar').addEventListener('click', () => {
+          state.home.pillars.push({ title: 'New Pillar', description: 'Describe this core research pillar.', image: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.pillar-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.home.pillars[e.target.dataset.pidx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('[data-remove-pillar]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.home.pillars.splice(Number(e.target.dataset.removePillar), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        h.pillars.forEach((_, idx) => {
+          wireImageControl(`pillar-img-${idx}`, () => state.home.pillars[idx].image, val => { state.home.pillars[idx].image = val; });
+        });
+
+        document.getElementById('add-collaborator').addEventListener('click', () => {
+          state.home.collaborators.push({ name: 'New Collaborator', logo: '', url: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.collab-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.home.collaborators[e.target.dataset.cidx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('[data-remove-collab]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.home.collaborators.splice(Number(e.target.dataset.removeCollab), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        h.collaborators.forEach((_, idx) => {
+          wireImageControl(`collab-img-${idx}`, () => state.home.collaborators[idx].logo, val => { state.home.collaborators[idx].logo = val; });
+        });
+        return;
+      }
+
+      if (activeSection === 'research') {
+        if (!Array.isArray(state.legacyResearch)) state.legacyResearch = [];
+        c.innerHTML = `
+          <div class="bg-white border border-rule rounded-lg p-4 space-y-3">
+            <h2 class="font-serif text-lg text-ink border-b border-rule pb-2">Research Vision Intro</h2>
+            <div>
+              <label class="editor-label" for="r-intro">Intro Paragraph</label>
+              <textarea id="r-intro" rows="3" class="editor-input">${escapeHtml(state.home.researchVisionIntro || '')}</textarea>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <h2 class="font-serif text-lg text-ink">Active Research Projects</h2>
+            <button id="add-research" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Project</button>
+          </div>
+          <div class="space-y-3">
+            ${state.research.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Project 0${idx + 1}</span>
+                  <button type="button" data-remove="${idx}" class="remove-res text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Title</label>
+                  <input data-idx="${idx}" data-field="title" class="res-input editor-input" value="${escapeHtml(item.title)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Description</label>
+                  <textarea data-idx="${idx}" data-field="description" rows="3" class="res-input editor-input">${escapeHtml(item.description)}</textarea>
+                </div>
+                <div>
+                  <label class="editor-label">Tags (comma-separated)</label>
+                  <input data-idx="${idx}" data-field="tags" class="res-input editor-input" value="${escapeHtml(item.tags || '')}" />
+                </div>
+                ${renderImageControl(`res-img-${idx}`, item.image || '', 'Project Image')}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-rule">
+            <h2 class="font-serif text-lg text-ink">Legacy / Completed Research</h2>
+            <button id="add-legacy" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Completed</button>
+          </div>
+          <div class="space-y-3">
+            ${state.legacyResearch.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Completed 0${idx + 1}</span>
+                  <button type="button" data-remove-legacy="${idx}" class="remove-legacy text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Title</label>
+                  <input data-lidx="${idx}" data-field="title" class="leg-input editor-input" value="${escapeHtml(item.title)}" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="editor-label">Period</label>
+                    <input data-lidx="${idx}" data-field="period" class="leg-input editor-input" value="${escapeHtml(item.period || '')}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Sponsor</label>
+                    <input data-lidx="${idx}" data-field="sponsor" class="leg-input editor-input" value="${escapeHtml(item.sponsor || '')}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Description</label>
+                  <textarea data-lidx="${idx}" data-field="description" rows="2" class="leg-input editor-input">${escapeHtml(item.description)}</textarea>
+                </div>
+                ${renderImageControl(`leg-img-${idx}`, item.image || '', 'Project Image')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('r-intro').addEventListener('input', e => {
+          state.home.researchVisionIntro = e.target.value;
+          persistState(); renderPreview();
+        });
+        document.getElementById('add-research').addEventListener('click', () => {
+          state.research.push({ title: 'New Research Project', description: 'Describe the research objective and methods.', tags: 'SHM, Sensing', image: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.res-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.research[e.target.dataset.idx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-res').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.research.splice(Number(e.target.dataset.remove), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        state.research.forEach((_, idx) => {
+          wireImageControl(`res-img-${idx}`, () => state.research[idx].image, val => { state.research[idx].image = val; });
+        });
+
+        document.getElementById('add-legacy').addEventListener('click', () => {
+          state.legacyResearch.push({ title: 'Completed Project', period: '2024 – 2025', sponsor: 'Sponsor Name', description: 'Summary of outcomes.', image: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.leg-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.legacyResearch[e.target.dataset.lidx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-legacy').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.legacyResearch.splice(Number(e.target.dataset.removeLegacy), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        state.legacyResearch.forEach((_, idx) => {
+          wireImageControl(`leg-img-${idx}`, () => state.legacyResearch[idx].image, val => { state.legacyResearch[idx].image = val; });
+        });
+        return;
+      }
+
+      if (activeSection === 'facilities') {
+        c.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-lg text-ink">Facilities &amp; Equipment</h2>
+            <button id="add-facility" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Equipment</button>
+          </div>
+          <div class="space-y-3">
+            ${state.facilities.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Equipment ${idx + 1}</span>
+                  <button type="button" data-remove="${idx}" class="remove-btn text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Equipment Name</label>
+                  <input data-idx="${idx}" data-field="name" class="fac-input editor-input" value="${escapeHtml(item.name)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Category</label>
+                  <input data-idx="${idx}" data-field="category" class="fac-input editor-input" value="${escapeHtml(item.category)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Specs / Description</label>
+                  <textarea data-idx="${idx}" data-field="specs" rows="3" class="fac-input editor-input">${escapeHtml(item.specs)}</textarea>
+                </div>
+                ${renderImageControl(`fac-img-${idx}`, item.image || '', 'Equipment Photo')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('add-facility').addEventListener('click', () => {
+          state.facilities.push({ name: 'New Equipment', category: 'Experimental', specs: 'Add hardware specifications and capabilities.', image: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.fac-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.facilities[e.target.dataset.idx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.facilities.splice(Number(e.target.dataset.remove), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        state.facilities.forEach((_, idx) => {
+          wireImageControl(`fac-img-${idx}`, () => state.facilities[idx].image, val => { state.facilities[idx].image = val; });
+        });
+        return;
+      }
+
+      if (activeSection === 'publications') {
+        c.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-lg text-ink">Publications</h2>
+            <button id="add-pub" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Publication</button>
+          </div>
+          <div class="space-y-3">
+            ${state.publications.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">${escapeHtml(item.category)}</span>
+                  <button type="button" data-remove="${idx}" class="remove-btn text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div>
+                  <label class="editor-label">Title</label>
+                  <input data-idx="${idx}" data-field="title" class="pub-input editor-input" value="${escapeHtml(item.title)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Authors</label>
+                  <input data-idx="${idx}" data-field="authors" class="pub-input editor-input" value="${escapeHtml(item.authors)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Venue / Journal</label>
+                  <input data-idx="${idx}" data-field="venue" class="pub-input editor-input" value="${escapeHtml(item.venue)}" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="editor-label">Year / Date</label>
+                    <input data-idx="${idx}" data-field="year" class="pub-input editor-input" value="${escapeHtml(item.year)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Category</label>
+                    <select data-idx="${idx}" data-field="category" class="pub-input editor-input">
+                      <option value="Journal" ${item.category === 'Journal' ? 'selected' : ''}>Journal</option>
+                      <option value="Conference" ${item.category === 'Conference' ? 'selected' : ''}>Conference</option>
+                      <option value="Thesis" ${item.category === 'Thesis' ? 'selected' : ''}>Thesis</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Link / DOI (Optional)</label>
+                  <input data-idx="${idx}" data-field="link" class="pub-input editor-input" placeholder="https://doi.org/..." value="${escapeHtml(item.link)}" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('add-pub').addEventListener('click', () => {
+          state.publications.unshift({ title: 'New Paper Title', authors: 'Author A., R. Palanisamy', venue: 'Journal / Conference Name', year: '2026', category: 'Journal', link: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.pub-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.publications[e.target.dataset.idx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.publications.splice(Number(e.target.dataset.remove), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        return;
+      }
+
+      if (activeSection === 'people') {
+        c.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-lg text-ink">People &amp; Team</h2>
+            <button id="add-person" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add Member</button>
+          </div>
+          <div class="space-y-3">
+            ${state.people.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">Member ${idx + 1}</span>
+                  <button type="button" data-remove="${idx}" class="remove-btn text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="editor-label">Full Name</label>
+                    <input data-idx="${idx}" data-field="name" class="ppl-input editor-input" value="${escapeHtml(item.name)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Section Group</label>
+                    <select data-idx="${idx}" data-field="group" class="ppl-input editor-input">
+                      ${PEOPLE_GROUPS.map(g => `<option value="${g.key}" ${(item.group || 'graduate') === g.key ? 'selected' : ''}>${g.label}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Role / Degree</label>
+                  <input data-idx="${idx}" data-field="role" class="ppl-input editor-input" value="${escapeHtml(item.role)}" />
+                </div>
+                <div>
+                  <label class="editor-label">Bio / Research Focus</label>
+                  <textarea data-idx="${idx}" data-field="bio" rows="2" class="ppl-input editor-input">${escapeHtml(item.bio)}</textarea>
+                </div>
+                <div>
+                  <label class="editor-label">Email / Affiliation</label>
+                  <input data-idx="${idx}" data-field="contact" class="ppl-input editor-input" value="${escapeHtml(item.contact)}" />
+                </div>
+                ${renderImageControl(`ppl-img-${idx}`, item.photo || '', 'Portrait Photo')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('add-person').addEventListener('click', () => {
+          state.people.push({ name: 'New Team Member', group: 'graduate', role: 'Graduate Student', bio: 'Research focus in SHM and NDE.', contact: 'Florida Tech', photo: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.ppl-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.people[e.target.dataset.idx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.people.splice(Number(e.target.dataset.remove), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        state.people.forEach((_, idx) => {
+          wireImageControl(`ppl-img-${idx}`, () => state.people[idx].photo, val => { state.people[idx].photo = val; });
+        });
+        return;
+      }
+
+      if (activeSection === 'news') {
+        c.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-lg text-ink">News &amp; Milestones</h2>
+            <button id="add-news" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md bg-ink text-white hover:bg-crimson transition-colors cursor-pointer">+ Add News Item</button>
+          </div>
+          <div class="space-y-3">
+            ${state.news.map((item, idx) => `
+              <div class="bg-white border border-rule rounded-lg p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">${escapeHtml(item.date)} &middot; ${escapeHtml(item.category)}</span>
+                  <button type="button" data-remove="${idx}" class="remove-btn text-[11px] font-medium text-muted hover:text-crimson cursor-pointer">Remove</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="editor-label">Date</label>
+                    <input data-idx="${idx}" data-field="date" class="news-input editor-input" value="${escapeHtml(item.date)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Category</label>
+                    <select data-idx="${idx}" data-field="category" class="news-input editor-input">
+                      <option value="Grants" ${item.category === 'Grants' ? 'selected' : ''}>Grants</option>
+                      <option value="Conferences" ${item.category === 'Conferences' ? 'selected' : ''}>Conferences</option>
+                      <option value="Defenses" ${item.category === 'Defenses' ? 'selected' : ''}>Defenses</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Headline</label>
+                  <textarea data-idx="${idx}" data-field="headline" rows="2" class="news-input editor-input">${escapeHtml(item.headline)}</textarea>
+                </div>
+                <div>
+                  <label class="editor-label">Details (Optional)</label>
+                  <input data-idx="${idx}" data-field="details" class="news-input editor-input" value="${escapeHtml(item.details)}" />
+                </div>
+                ${renderImageControl(`news-img-${idx}`, item.image || '', 'News Photo (Optional)')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('add-news').addEventListener('click', () => {
+          state.news.unshift({ date: 'Dec - 2026', category: 'Grants', headline: 'New Milestone Headline', details: 'Additional sponsor or event details.', image: '' });
+          persistState(); renderEditorForm(); renderPreview();
+        });
+        c.querySelectorAll('.news-input').forEach(el => {
+          el.addEventListener('input', e => {
+            state.news[e.target.dataset.idx][e.target.dataset.field] = e.target.value;
+            persistState(); renderPreview();
+          });
+        });
+        c.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            state.news.splice(Number(e.target.dataset.remove), 1);
+            persistState(); renderEditorForm(); renderPreview();
+          });
+        });
+        state.news.forEach((_, idx) => {
+          wireImageControl(`news-img-${idx}`, () => state.news[idx].image, val => { state.news[idx].image = val; });
+        });
+        return;
+      }
+
+      if (activeSection === 'contact') {
+        const ct = state.contact;
+        c.innerHTML = `
+          <div class="bg-white border border-rule rounded-lg p-4 space-y-3.5">
+            <h2 class="font-serif text-lg text-ink border-b border-rule pb-2">Collaborate / Join the Lab</h2>
+            <div>
+              <label class="editor-label" for="ct-office">Office / Building</label>
+              <input id="ct-office" class="editor-input" value="${escapeHtml(ct.office)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ct-address">Street Address</label>
+              <input id="ct-address" class="editor-input" value="${escapeHtml(ct.address)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ct-cityStateZip">City, State, ZIP</label>
+              <input id="ct-cityStateZip" class="editor-input" value="${escapeHtml(ct.cityStateZip)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ct-email">Email</label>
+              <input id="ct-email" class="editor-input" value="${escapeHtml(ct.email)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ct-joinUsBlurb">Prospective Students &amp; Collaboration Blurb</label>
+              <textarea id="ct-joinUsBlurb" rows="5" class="editor-input">${escapeHtml(ct.joinUsBlurb)}</textarea>
+            </div>
+          </div>
+        `;
+        ['office', 'address', 'cityStateZip', 'email', 'joinUsBlurb'].forEach(key => {
+          document.getElementById(`ct-${key}`).addEventListener('input', e => {
+            state.contact[key] = e.target.value;
+            persistState();
+            renderPreview();
+          });
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // BUILD SHARED EDITORIAL SITE HTML (Live Preview + Export)
+    // -----------------------------------------------------------------------
+    function buildPageBodyHtml(section, forExport = false) {
+      const h = state.home;
+      const ct = state.contact;
+      const isMob = previewMobile && !forExport;
+
+      if (section === 'home') {
+        const pillars = Array.isArray(h.pillars) ? h.pillars : [];
+        const collaborators = Array.isArray(h.collaborators) ? h.collaborators : [];
+        const topNews = state.news.slice(0, 3);
+        const piName = h.piName || 'Dr. R. Palanisamy';
+        const piRole = h.piRole || 'Principal Investigator';
+        const piPhotoHtml = h.piPhoto
+          ? `<img src="${escapeHtml(h.piPhoto)}" alt="${escapeHtml(piName)}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-md object-cover border border-ink shrink-0" />`
+          : `<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-md border border-ink bg-white flex items-center justify-center font-serif text-3xl text-ink shrink-0">${escapeHtml(getInitials(piName))}</div>`;
+
+        return `
+          <div class="pb-12 border-b border-rule">
+            <p class="font-mono text-xs uppercase tracking-widest text-crimson mb-4">${escapeHtml(h.university)}</p>
+            <h1 class="font-serif text-3xl sm:text-5xl leading-[1.1] tracking-tight text-ink">${escapeHtml(h.heroHeadline)}</h1>
+            <p class="mt-5 text-base sm:text-lg leading-relaxed text-muted max-w-2xl">${escapeHtml(h.heroSubheadline)}</p>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a ${forExport ? 'href="#research"' : 'data-preview-nav="research"'} class="inline-block border border-ink bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-crimson hover:border-crimson transition-colors cursor-pointer">Explore Research &rarr;</a>
+              <a ${forExport ? 'href="#contact"' : 'data-preview-nav="contact"'} class="text-sm font-medium text-ink underline decoration-rule underline-offset-4 hover:text-crimson cursor-pointer">Collaborate / Join the Lab</a>
+            </div>
+
+            <!-- About section placed directly below hero buttons -->
+            <div class="mt-10 pt-6 border-t border-rule">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-2.5">About</h2>
+              <p class="text-sm sm:text-base leading-relaxed text-ink max-w-3xl">${escapeHtml(h.aboutText)}</p>
+            </div>
+
+            <!-- Metadata strip with enlarged PI portrait -->
+            <div class="mt-8 pt-6 border-t border-rule grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-12'} gap-6 items-center">
+              <div class="${isMob ? '' : 'md:col-span-5'} flex items-center gap-4">
+                ${piPhotoHtml}
+                <div class="min-w-0">
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-crimson mb-1">${escapeHtml(piRole)}</span>
+                  <span class="font-serif text-2xl font-medium text-ink block leading-tight">${escapeHtml(piName)}</span>
+                </div>
+              </div>
+              <div class="${isMob ? '' : 'md:col-span-7'} grid grid-cols-1 ${isMob ? '' : 'sm:grid-cols-3'} gap-5 text-sm">
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Institution</span><span class="font-medium text-ink">${escapeHtml(h.university)}</span></div>
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Location</span><span class="font-medium text-ink">${escapeHtml(ct.office)}, ${escapeHtml(ct.cityStateZip)}</span></div>
+                <div><span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Domains</span><span class="font-medium text-ink">Aerospace &middot; Energy &middot; Nuclear &middot; Civil</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-10 border-b border-rule">
+            <div class="flex items-baseline justify-between mb-6">
+              <h2 class="font-serif text-2xl text-ink">Research Pillars</h2>
+              <a ${forExport ? 'href="#research"' : 'data-preview-nav="research"'} class="font-mono text-xs uppercase tracking-wider text-crimson underline underline-offset-4 cursor-pointer">View All &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-3'} gap-6">
+              ${pillars.map((p, i) => `
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-40 object-cover border-b border-rule" />` : ''}
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-xs text-crimson block mb-2">0${i + 1}</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">${escapeHtml(p.title)}</h3>
+                    <p class="text-sm text-muted leading-relaxed">${escapeHtml(p.description)}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-10">
+            <div class="flex items-baseline justify-between mb-5">
+              <h2 class="font-serif text-2xl text-ink">Latest News</h2>
+              <a ${forExport ? 'href="#news"' : 'data-preview-nav="news"'} class="font-mono text-xs uppercase tracking-wider text-crimson underline underline-offset-4 cursor-pointer">All Milestones &rarr;</a>
+            </div>
+            <div class="divide-y divide-rule border-t border-b border-rule">
+              ${topNews.map(n => `
+                <div class="py-4 grid grid-cols-1 ${isMob ? '' : 'sm:grid-cols-12'} gap-2 sm:gap-4 items-baseline">
+                  <span class="${isMob ? '' : 'sm:col-span-3'} font-mono text-xs text-muted">${escapeHtml(n.date)} &middot; ${escapeHtml(n.category)}</span>
+                  <p class="${isMob ? '' : 'sm:col-span-9'} text-sm text-ink">${escapeHtml(n.headline)}${n.details ? ` <span class="text-muted">&mdash; ${escapeHtml(n.details)}</span>` : ''}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${collaborators.length ? `
+          <div class="pt-10 mt-10 border-t border-rule">
+            <div class="mb-6">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-crimson mb-1">Partners &amp; Sponsors</p>
+              <h2 class="font-serif text-2xl text-ink">Research Collaborators</h2>
+            </div>
+            <div class="grid grid-cols-2 ${isMob ? '' : 'sm:grid-cols-3 md:grid-cols-4'} gap-5">
+              ${collaborators.map(col => {
+                const inner = `
+                  <div class="w-full h-20 flex items-center justify-center mb-3">
+                    ${col.logo
+                      ? `<img src="${escapeHtml(col.logo)}" alt="${escapeHtml(col.name)}" class="max-h-16 max-w-full object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />`
+                      : `<div class="w-14 h-14 rounded-md border border-rule bg-paper flex items-center justify-center font-serif text-xl text-ink">${escapeHtml(getInitials(col.name))}</div>`
+                    }
+                  </div>
+                  <span class="text-xs sm:text-sm font-medium text-ink group-hover:text-crimson transition-colors text-center leading-snug">${escapeHtml(col.name)}</span>
+                `;
+                return col.url
+                  ? `<a href="${escapeHtml(col.url)}" target="_blank" rel="noopener noreferrer" class="group border border-rule bg-white p-5 flex flex-col items-center justify-center hover:border-crimson/40 transition-colors">${inner}</a>`
+                  : `<div class="group border border-rule bg-white p-5 flex flex-col items-center justify-center">${inner}</div>`;
+              }).join('')}
+            </div>
+          </div>
+          ` : ''}
+        `;
+      }
+
+      if (section === 'research') {
+        const legacy = Array.isArray(state.legacyResearch) ? state.legacyResearch : [];
+        return `
+          <div class="pb-8 border-b border-rule">
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Research Vision &amp; Projects</h1>
+            <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">${escapeHtml(h.researchVisionIntro || '')}</p>
+          </div>
+          <div class="pt-8 grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-2'} gap-6">
+            ${state.research.map((item, idx) => `
+              <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-44 object-cover border-b border-rule" />` : ''}
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimson block mb-2">Project 0${idx + 1}</span>
+                    <h2 class="font-serif text-2xl text-ink mb-2">${escapeHtml(item.title)}</h2>
+                    <p class="text-sm text-muted leading-relaxed">${escapeHtml(item.description)}</p>
+                  </div>
+                  ${item.tags ? `<p class="mt-5 pt-3 border-t border-rule font-mono text-[11px] uppercase tracking-wider text-muted">${escapeHtml(item.tags)}</p>` : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          ${legacy.length ? `
+          <div class="pt-12 mt-12 border-t border-rule">
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-6">Legacy &amp; Completed Research</h2>
+            <div class="grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-2'} gap-6">
+              ${legacy.map(item => `
+                <article class="border border-rule bg-white flex flex-col overflow-hidden">
+                  ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-40 object-cover border-b border-rule" />` : ''}
+                  <div class="p-5 flex-1">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1">${escapeHtml(item.period || '')}${item.sponsor ? ` &middot; ${escapeHtml(item.sponsor)}` : ''}</span>
+                    <h3 class="font-serif text-xl text-ink mb-2">${escapeHtml(item.title)}</h3>
+                    <p class="text-sm text-muted leading-relaxed">${escapeHtml(item.description)}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
+        `;
+      }
+
+      if (section === 'facilities') {
+        return `
+          <div class="pb-8 border-b border-rule">
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Facilities &amp; Equipment</h1>
+            <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">Experimental testbeds and computational resources supporting guided-wave NDE, acoustic monitoring, and machine learning research.</p>
+          </div>
+          <div class="pt-8 grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-2'} gap-8">
+            ${state.facilities.map(f => `
+              <article class="border-b border-rule pb-6">
+                ${f.image
+                  ? `<img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.name)}" class="w-full h-44 object-cover border border-rule mb-4" />`
+                  : `<div class="h-36 border border-rule bg-white flex items-center justify-center mb-4"><span class="font-mono text-[10px] uppercase tracking-wider text-muted px-3 text-center">[ ${escapeHtml(f.name)} ]</span></div>`
+                }
+                <span class="font-mono text-[11px] uppercase tracking-wider text-crimson">${escapeHtml(f.category)}</span>
+                <h2 class="font-serif text-2xl text-ink mt-1 mb-2">${escapeHtml(f.name)}</h2>
+                <p class="text-sm text-muted leading-relaxed">${escapeHtml(f.specs)}</p>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (section === 'publications') {
+        const categories = ['All', 'Journal', 'Conference', 'Thesis'];
+        const filtered = (!forExport && previewPubFilter !== 'All')
+          ? state.publications.filter(p => p.category === previewPubFilter)
+          : state.publications;
+        return `
+          <div class="pb-6 border-b border-rule">
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Publications</h1>
+          </div>
+          <div class="flex flex-wrap gap-6 text-sm border-b border-rule pt-5">
+            ${categories.map(cat => `
+              <button type="button" ${forExport ? `data-pub-filter="${cat}" class="tab-btn pub-tab ${cat === 'All' ? 'active' : ''}"` : `data-preview-pub-filter="${cat}" class="preview-filter-tab ${previewPubFilter === cat ? 'active' : ''}"`}>${cat}</button>
+            `).join('')}
+          </div>
+          <div class="divide-y divide-rule" id="pub-list">
+            ${filtered.map(p => `
+              <article data-pub-cat="${escapeHtml(p.category)}" class="pub-row py-5 grid grid-cols-1 ${isMob ? '' : 'sm:grid-cols-12'} gap-2 sm:gap-5">
+                <div class="${isMob ? '' : 'sm:col-span-2'} font-mono text-xs text-muted pt-0.5">
+                  ${escapeHtml(p.year)}<br /><span class="text-crimson uppercase text-[10px] tracking-wider">${escapeHtml(p.category)}</span>
+                </div>
+                <div class="${isMob ? '' : 'sm:col-span-10'}">
+                  <h2 class="font-serif text-xl text-ink leading-snug">${escapeHtml(p.title)}</h2>
+                  <p class="mt-1 text-sm text-muted">${escapeHtml(p.authors)} &mdash; <em>${escapeHtml(p.venue)}</em></p>
+                  ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block font-mono text-[11px] uppercase tracking-wider text-crimson underline underline-offset-4">View Paper &nearr;</a>` : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (section === 'people') {
+        const groupsHtml = PEOPLE_GROUPS.map(g => {
+          const members = state.people.filter(p => (p.group || 'graduate') === g.key);
+          if (!members.length) return '';
+          return `
+            <div class="py-8 border-b border-rule last:border-b-0">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-6">${escapeHtml(g.label)}</h2>
+              <div class="grid grid-cols-1 ${isMob ? '' : 'sm:grid-cols-2'} gap-8">
+                ${members.map(p => `
+                  <article class="flex gap-4 items-start">
+                    ${p.photo
+                      ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="w-20 h-20 shrink-0 rounded-md object-cover border border-ink" />`
+                      : `<div class="w-20 h-20 shrink-0 rounded-md border border-ink bg-white flex items-center justify-center font-serif text-2xl text-ink">${escapeHtml(getInitials(p.name))}</div>`
+                    }
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-xl text-ink">${escapeHtml(p.name)}</h3>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mt-0.5">${escapeHtml(p.role)}</p>
+                      <p class="text-sm text-muted leading-relaxed mt-2">${escapeHtml(p.bio)}</p>
+                      ${p.contact ? `<p class="text-xs text-ink mt-2 font-mono">${escapeHtml(p.contact)}</p>` : ''}
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="pb-8 border-b border-rule">
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">People</h1>
+          </div>
+          <div>${groupsHtml}</div>
+        `;
+      }
+
+      if (section === 'news') {
+        const categories = ['All', 'Grants', 'Conferences', 'Defenses'];
+        const filtered = (!forExport && previewNewsFilter !== 'All')
+          ? state.news.filter(n => n.category === previewNewsFilter)
+          : state.news;
+        return `
+          <div class="pb-6 border-b border-rule">
+            <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">News &amp; Milestones</h1>
+          </div>
+          <div class="flex flex-wrap gap-6 text-sm border-b border-rule pt-5">
+            ${categories.map(cat => `
+              <button type="button" ${forExport ? `data-news-filter="${cat}" class="tab-btn news-tab ${cat === 'All' ? 'active' : ''}"` : `data-preview-news-filter="${cat}" class="preview-filter-tab ${previewNewsFilter === cat ? 'active' : ''}"`}>${cat}</button>
+            `).join('')}
+          </div>
+          <div class="divide-y divide-rule" id="news-list">
+            ${filtered.map(n => `
+              <article data-news-cat="${escapeHtml(n.category)}" class="news-row py-6 grid grid-cols-1 ${isMob ? '' : 'sm:grid-cols-12'} gap-3 sm:gap-5 items-start">
+                <div class="${isMob ? '' : 'sm:col-span-3'} flex items-center gap-2.5 flex-wrap pt-0.5">
+                  <span class="font-mono text-xs text-muted whitespace-nowrap">${escapeHtml(n.date)}</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 border ${n.category === 'Grants' ? 'text-crimson border-crimson/30' : 'text-muted border-rule'}">${escapeHtml(n.category)}</span>
+                </div>
+                <div class="${isMob ? '' : 'sm:col-span-9'} space-y-3">
+                  <p class="text-sm leading-relaxed text-ink">
+                    ${escapeHtml(n.headline)}${n.details ? ` <span class="text-muted">&mdash; ${escapeHtml(n.details)}</span>` : ''}
+                  </p>
+                  ${n.image ? `<img src="${escapeHtml(n.image)}" alt="${escapeHtml(n.headline)}" class="max-h-64 w-auto rounded border border-rule object-cover" />` : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pb-8 border-b border-rule">
+          <h1 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Collaborate / Join the Lab</h1>
+        </div>
+        <div class="pt-8 grid grid-cols-1 ${isMob ? '' : 'md:grid-cols-12'} gap-10">
+          <div class="${isMob ? '' : 'md:col-span-5'} space-y-5">
+            <div>
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-2">Lab Location</h2>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                ${escapeHtml(h.labName)}<br />
+                ${escapeHtml(h.university)}<br />
+                ${escapeHtml(ct.address)}<br />
+                ${escapeHtml(ct.cityStateZip)}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-rule">
+              <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-2">Office &amp; Email</h2>
+              <p class="text-sm text-ink">${escapeHtml(ct.office)}</p>
+              <a href="mailto:${escapeHtml(ct.email)}" class="text-sm text-crimson font-medium underline underline-offset-4 mt-1 inline-block">${escapeHtml(ct.email)}</a>
+            </div>
+          </div>
+          <div class="${isMob ? '' : 'md:col-span-7 md:border-l md:border-rule md:pl-10'}">
+            <h2 class="font-serif text-2xl text-ink mb-3">Prospective Students &amp; Collaborators</h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">${escapeHtml(ct.joinUsBlurb)}</p>
+            <a href="mailto:${escapeHtml(ct.email)}" class="mt-5 inline-block border border-ink bg-ink text-paper px-5 py-2.5 text-xs font-medium uppercase tracking-wider hover:bg-crimson hover:border-crimson transition-colors">Email ${escapeHtml(ct.email)} &rarr;</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER LIVE PREVIEW (RIGHT PANEL)
+    // -----------------------------------------------------------------------
+    function renderPreview() {
+      const vp = document.getElementById('preview-viewport');
+      document.getElementById('preview-url').textContent = `shmlab.github.io/#${activeSection}`;
+
+      const h = state.home;
+      const ct = state.contact;
+
+      vp.innerHTML = `
+        <div class="min-h-full flex flex-col bg-paper text-ink">
+          <header class="sticky top-0 z-10 bg-paper/95 backdrop-blur-sm border-b border-rule px-5 py-3.5">
+            <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 cursor-pointer" data-preview-nav="home">
+                ${h.logo
+                  ? `<img src="${escapeHtml(h.logo)}" alt="${escapeHtml(h.shortName)} Logo" class="h-10 sm:h-11 w-auto object-contain shrink-0" />`
+                  : `<svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+                       <rect x="2" y="2" width="20" height="20" stroke="#1A1A1A" stroke-width="1.25" />
+                       <path d="M3 12h3l2-5 3 10 2.5-7 2 4 2-2H21" stroke="#8A1538" stroke-linecap="round" stroke-linejoin="round" />
+                     </svg>`
+                }
+                <span class="font-serif text-lg sm:text-xl font-semibold text-ink">${escapeHtml(h.shortName)}</span>
+              </div>
+              <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                ${SECTIONS.map(sec => `
+                  <button type="button" data-preview-nav="${sec.id}" class="preview-nav-link ${activeSection === sec.id ? 'active' : ''}">${sec.label}</button>
+                `).join('')}
+              </nav>
+            </div>
+          </header>
+
+          <div class="flex-1 max-w-4xl w-full mx-auto px-5 py-10">
+            ${buildPageBodyHtml(activeSection, false)}
+          </div>
+
+          <footer class="border-t border-rule px-5 py-6 text-xs text-muted mt-8">
+            <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+              <span>&copy; 2026 ${escapeHtml(h.labName)}, ${escapeHtml(h.university)}.</span>
+              <span>${escapeHtml(ct.office)} &middot; ${escapeHtml(ct.email)}</span>
+            </div>
+          </footer>
+        </div>
+      `;
+
+      vp.querySelectorAll('[data-preview-nav]').forEach(el => {
+        el.addEventListener('click', () => {
+          activeSection = el.getAttribute('data-preview-nav');
+          renderEditorTabs();
+          renderEditorForm();
+          renderPreview();
+          vp.scrollTop = 0;
+        });
+      });
+
+      vp.querySelectorAll('[data-preview-news-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          previewNewsFilter = btn.getAttribute('data-preview-news-filter');
+          renderPreview();
+        });
+      });
+      vp.querySelectorAll('[data-preview-pub-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          previewPubFilter = btn.getAttribute('data-preview-pub-filter');
+          renderPreview();
+        });
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // EXPORT STANDALONE INDEX.HTML FOR GITHUB PAGES
+    // -----------------------------------------------------------------------
+    function generateExportHtml() {
+      const h = state.home;
+      const ct = state.contact;
+      const pagesHtml = SECTIONS.map(sec => `
+        <section id="page-${sec.id}" class="page-view ${sec.id === 'home' ? 'active' : ''} py-12 sm:py-16">
+          ${buildPageBodyHtml(sec.id, true)}
+        </section>
+      `).join('\n');
+
+      return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(h.labName)} | ${escapeHtml(h.university)}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: { paper: '#FAF9F6', ink: '#1A1A1A', muted: '#555555', rule: '#E5E5E0', crimson: '#8A1538' }
+        }
+      }
+    }
+  <\/script>
+  <style>
+    .nav-link { position: relative; padding-bottom: 4px; color: #555555; transition: color 0.15s ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: transparent; }
+    .nav-link:hover, .nav-link.active { color: #1A1A1A; }
+    .nav-link.active { font-weight: 500; }
+    .nav-link.active::after { background: #8A1538; }
+    .tab-btn { position: relative; padding-bottom: 0.45rem; color: #555555; cursor: pointer; }
+    .tab-btn::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+    .tab-btn.active { color: #1A1A1A; font-weight: 500; }
+    .tab-btn.active::after { background: #8A1538; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3">
+        ${h.logo
+          ? `<img src="${escapeHtml(h.logo)}" alt="${escapeHtml(h.shortName)} Logo" class="h-11 sm:h-12 w-auto object-contain shrink-0" />`
+          : `<svg class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke-width="1.75">
+               <rect x="2" y="2" width="20" height="20" stroke="#1A1A1A" stroke-width="1.25" />
+               <path d="M3 12h3l2-5 3 10 2.5-7 2 4 2-2H21" stroke="#8A1538" stroke-linecap="round" stroke-linejoin="round" />
+             </svg>`
+        }
+        <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">${escapeHtml(h.shortName)}</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
+        ${SECTIONS.map(sec => `<a href="#${sec.id}" data-route="${sec.id}" class="nav-link ${sec.id === 'home' ? 'active' : ''}">${sec.label}</a>`).join('\n        ')}
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8">
+    ${pagesHtml}
+  </main>
+
+  <footer class="border-t border-rule mt-12">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted">
+      <p>&copy; 2026 ${escapeHtml(h.labName)}, ${escapeHtml(h.university)}.</p>
+      <p>${escapeHtml(ct.office)} &middot; <a href="mailto:${escapeHtml(ct.email)}" class="underline underline-offset-4 hover:text-crimson">${escapeHtml(ct.email)}</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const valid = ['home','research','facilities','publications','people','news','contact'];
+    function renderRoute() {
+      const raw = window.location.hash.replace('#', '').toLowerCase();
+      const route = valid.includes(raw) ? raw : 'home';
+      document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('active', p.id === 'page-' + route));
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route === route));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('DOMContentLoaded', renderRoute);
+
+    function wireFilter(tabSel, rowSel, tabAttr, rowAttr) {
+      const tabs = document.querySelectorAll(tabSel);
+      const rows = document.querySelectorAll(rowSel);
+      tabs.forEach(t => t.addEventListener('click', () => {
+        const f = t.getAttribute(tabAttr);
+        tabs.forEach(x => x.classList.toggle('active', x === t));
+        rows.forEach(r => r.classList.toggle('hidden', f !== 'All' && r.getAttribute(rowAttr) !== f));
+      }));
+    }
+    wireFilter('.news-tab', '.news-row', 'data-news-filter', 'data-news-cat');
+    wireFilter('.pub-tab', '.pub-row', 'data-pub-filter', 'data-pub-cat');
+  <\/script>
+</body>
+</html>`;
+    }
+
+    // -----------------------------------------------------------------------
+    // TOOLBAR ACTIONS
+    // -----------------------------------------------------------------------
+    document.getElementById('btn-toggle-width').addEventListener('click', () => {
+      previewMobile = !previewMobile;
+      const shell = document.getElementById('preview-shell');
+      const label = document.getElementById('width-label');
+      const icon = document.getElementById('width-icon');
+      if (previewMobile) {
+        shell.style.maxWidth = '390px';
+        label.textContent = 'Mobile';
+        icon.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" /><circle cx="12" cy="18" r="0.5" fill="currentColor" /></svg>';
+      } else {
+        shell.style.maxWidth = '100%';
+        label.textContent = 'Desktop';
+        icon.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>';
+      }
+      renderPreview();
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const htmlContent = generateExportHtml();
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html — ready for GitHub Pages!');
+    });
+
+    const modal = document.getElementById('confirm-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('modal-cancel').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      persistState();
+      renderEditorForm();
+      renderPreview();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast('Reset to default SHM-Lab content.');
+    });
+
+    renderEditorTabs();
+    renderEditorForm();
+    renderPreview();
+  </script>
+</body>
+</html>
